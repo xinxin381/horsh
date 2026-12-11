@@ -1,0 +1,1424 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>豪士藜麦吐司 · 撕开真材实料</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%9E%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#3D2417; --ink-2:#6B4A32; --ink-3:#A98464;
+  --orange:#E8682B; --orange-deep:#C4531A; --orange-soft:#FFB347;
+  --cream:#FFFBF5; --cream-2:#FFF4E6; --card:#FFFFFF; --line:#FFE7D2;
+  --shadow-sm:0 2px 8px rgba(180,110,50,.10);
+  --shadow-md:0 8px 24px rgba(180,110,50,.14);
+  --shadow-lg:0 20px 50px rgba(160,90,40,.20);
+  --radius-s:12px; --radius-m:18px; --radius-l:26px;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --ease:cubic-bezier(.32,.72,0,1);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+html, body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#F5E8D8;
+  font-family:-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  touch-action:manipulation;
+}
+
+#h5{
+  position:relative;
+  width:100%;
+  max-width:420px;
+  height:100vh;
+  max-height:860px;
+  background:linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  box-shadow:var(--shadow-lg);
+}
+
+@media (min-width: 440px){
+  #h5{
+    border-radius:32px;
+    height:94vh;
+    border:1px solid rgba(255,255,255,.7);
+  }
+}
+
+.deco{
+  position:absolute;
+  pointer-events:none;
+  opacity:.18;
+  font-size:20px;
+  z-index:0;
+  animation:floatUp 6s ease-in-out infinite;
+}
+.deco.d1{ top:12%; left:10%; font-size:24px; animation-delay:0s; }
+.deco.d2{ top:18%; right:12%; font-size:18px; animation-delay:1.5s; }
+.deco.d3{ bottom:22%; left:14%; font-size:22px; animation-delay:3s; }
+.deco.d4{ bottom:26%; right:10%; font-size:16px; animation-delay:4.2s; }
+
+@keyframes floatUp{
+  0%,100%{ transform:translateY(0) rotate(0deg); }
+  50%{ transform:translateY(-14px) rotate(8deg); }
+}
+
+.brand-bar{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 20px 8px;
+}
+
+.brand-logo{
+  font-weight:800;
+  font-size:16px;
+  letter-spacing:.5px;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.brand-logo::before{
+  content:"";
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--orange);
+  box-shadow:0 0 0 3px rgba(232,104,43,.2);
+}
+
+.brand-slogan{
+  font-size:12px;
+  font-weight:600;
+  color:var(--orange-deep);
+  background:rgba(232,104,43,.1);
+  padding:4px 10px;
+  border-radius:99px;
+  border:1px solid rgba(232,104,43,.18);
+}
+
+.bread-stage{
+  position:relative;
+  z-index:3;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:0 16px;
+}
+
+.stage-hint{
+  text-align:center;
+  margin-bottom:22px;
+  transition:opacity .35s var(--ease), transform .35s var(--ease);
+}
+
+.stage-hint .h-main{
+  font-size:18px;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:4px;
+  letter-spacing:.3px;
+}
+
+.stage-hint .h-sub{
+  font-size:12.5px;
+  color:var(--ink-3);
+}
+
+.bread-stage.is-torn .stage-hint{
+  opacity:0;
+  transform:translateY(-8px);
+  pointer-events:none;
+}
+
+.bread-wrap{
+  position:relative;
+  z-index:4;
+  width:250px;
+  height:250px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  animation:breathe 4s ease-in-out infinite;
+  transition:transform .2s var(--ease);
+  touch-action:manipulation;
+}
+
+.bread-wrap:active{
+  transform:scale(.96);
+}
+
+.bread-wrap.torn{
+  animation:none;
+}
+
+@keyframes breathe{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-5px); }
+}
+
+.bread-shadow{
+  position:absolute;
+  bottom:12px;
+  width:190px;
+  height:26px;
+  background:radial-gradient(ellipse at center, rgba(140,75,25,.25) 0%, rgba(140,75,25,0) 72%);
+  border-radius:50%;
+  pointer-events:none;
+  transition:all .5s var(--spring);
+}
+
+.bread-wrap.torn .bread-shadow{
+  width:240px;
+  opacity:.7;
+}
+
+.bread-half{
+  position:absolute;
+  top:15px;
+  width:112px;
+  height:215px;
+  transition:transform .5s var(--spring);
+  z-index:2;
+  cursor:pointer;
+}
+
+.bread-half.left{
+  left:13px;
+  transform-origin:bottom right;
+}
+
+.bread-half.right{
+  right:13px;
+  transform-origin:bottom left;
+}
+
+.bread-wrap.torn .bread-half.left{
+  transform:translateX(-34px) rotate(-7deg);
+}
+
+.bread-wrap.torn .bread-half.right{
+  transform:translateX(34px) rotate(7deg);
+}
+
+.bread-crust{
+  position:relative;
+  width:100%;
+  height:100%;
+  background:radial-gradient(120% 100% at 30% 20%, #E59852 0%, #C66D28 55%, #9B4B14 100%);
+  box-shadow:
+    inset 0 4px 10px rgba(255,230,190,.55),
+    inset 0 -8px 16px rgba(90,38,8,.45),
+    0 10px 24px rgba(150,80,30,.22);
+  overflow:hidden;
+}
+
+.bread-half.left .bread-crust{
+  border-radius:56px 12px 10px 32px / 48px 8px 8px 28px;
+}
+
+.bread-half.right .bread-crust{
+  border-radius:12px 56px 32px 10px / 8px 48px 28px 8px;
+}
+
+.bread-crust::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 24% 28%, rgba(95,40,10,.26) 1.5px, transparent 2.5px),
+    radial-gradient(circle at 68% 42%, rgba(95,40,10,.22) 2px, transparent 3px),
+    radial-gradient(circle at 42% 65%, rgba(95,40,10,.24) 1.5px, transparent 2.5px),
+    radial-gradient(circle at 75% 78%, rgba(95,40,10,.2) 2px, transparent 3px),
+    radial-gradient(circle at 32% 84%, rgba(95,40,10,.22) 1.5px, transparent 2px);
+  background-size:48px 48px;
+  opacity:.85;
+}
+
+.bread-crust::after{
+  content:"";
+  position:absolute;
+  top:10px;
+  left:14px;
+  right:14px;
+  height:28px;
+  border-radius:50%;
+  background:linear-gradient(180deg, rgba(255,245,225,.42) 0%, rgba(255,245,225,0) 100%);
+}
+
+.bread-half.left::after,
+.bread-half.right::after{
+  content:"";
+  position:absolute;
+  top:8px;
+  bottom:8px;
+  width:18px;
+  background:linear-gradient(180deg, #FFF7EB 0%, #FDE7C8 50%, #F8D5A3 100%);
+  box-shadow:inset 0 0 8px rgba(210,145,75,.35);
+  opacity:0;
+  transition:opacity .3s var(--ease);
+}
+
+.bread-half.left::after{
+  right:-6px;
+  border-radius:4px 12px 12px 4px;
+}
+
+.bread-half.right::after{
+  left:-6px;
+  border-radius:12px 4px 4px 12px;
+}
+
+.bread-wrap.torn .bread-half::after{
+  opacity:1;
+}
+
+.tear-line{
+  position:absolute;
+  top:22px;
+  bottom:22px;
+  left:50%;
+  width:2px;
+  transform:translateX(-50%);
+  border-left:2px dashed rgba(255,244,228,.75);
+  z-index:3;
+  pointer-events:none;
+  transition:opacity .25s var(--ease);
+}
+
+.bread-wrap.torn .tear-line{
+  opacity:0;
+}
+
+.inner-grains{
+  position:absolute;
+  top:24px;
+  bottom:24px;
+  left:50%;
+  width:96px;
+  transform:translateX(-50%);
+  z-index:1;
+  pointer-events:none;
+}
+
+.grain{
+  position:absolute;
+  background:radial-gradient(circle at 35% 35%, #D94E34 0%, #8C2414 75%, #5C1308 100%);
+  box-shadow:0 1px 3px rgba(90,25,10,.35), inset 0 1px 1px rgba(255,190,170,.5);
+  opacity:0;
+  transform:scale(0);
+}
+
+.bread-wrap.torn .grain{
+  animation:grainPop .45s var(--spring) forwards;
+}
+
+@keyframes grainPop{
+  0%{ opacity:0; transform:scale(0) translateY(6px); }
+  70%{ opacity:1; transform:scale(1.18) translateY(-2px); }
+  100%{ opacity:1; transform:scale(1) translateY(0); }
+}
+
+.explore-grid{
+  position:absolute;
+  inset:-16px -38px;
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:10px 58px;
+  align-content:center;
+  z-index:5;
+  opacity:0;
+  pointer-events:none;
+  transform:scale(.94);
+  transition:opacity .4s var(--ease) .35s, transform .4s var(--spring) .35s;
+}
+
+.bread-wrap.torn .explore-grid{
+  opacity:1;
+  pointer-events:auto;
+  transform:scale(1);
+}
+
+.explore-card{
+  background:rgba(255, 255, 255, .86);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255, 255, 255, .95);
+  border-radius:var(--radius-m);
+  padding:10px 11px;
+  box-shadow:var(--shadow-md);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  transition:transform .2s var(--spring), background .2s, box-shadow .2s;
+}
+
+.explore-card:hover{
+  background:#FFFFFF;
+  box-shadow:var(--shadow-lg);
+}
+
+.explore-card:active{
+  transform:scale(.95);
+  background:#FFFFFF;
+}
+
+.explore-card .ico{
+  font-size:20px;
+  line-height:1;
+  flex-shrink:0;
+}
+
+.explore-card .txt{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+
+.explore-card .lbl{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.explore-card .sub{
+  font-size:10.5px;
+  color:var(--ink-3);
+  margin-top:2px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.reset-hint{
+  margin-top:24px;
+  font-size:12px;
+  color:var(--ink-3);
+  background:rgba(255,255,255,.72);
+  padding:5px 12px;
+  border-radius:99px;
+  border:1px solid var(--line);
+  cursor:pointer;
+  opacity:0;
+  transform:translateY(6px);
+  pointer-events:none;
+  transition:opacity .3s var(--ease), transform .3s var(--ease);
+}
+
+.reset-hint.show{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+
+.bottom-bar{
+  position:relative;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 18px calc(16px + env(safe-area-inset-bottom));
+}
+
+.b-btn{
+  border:none;
+  outline:none;
+  height:46px;
+  border-radius:var(--radius-m);
+  font-size:13.5px;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  transition:transform .18s var(--spring), background .3s, box-shadow .3s;
+}
+
+.b-btn:active{
+  transform:scale(.95);
+}
+
+.b-btn.sec{
+  background:var(--card);
+  color:var(--ink);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+  padding:0 14px;
+  flex-shrink:0;
+}
+
+.b-btn.sec:hover{
+  background:var(--cream-2);
+}
+
+.b-btn.pri{
+  position:relative;
+  overflow:hidden;
+  flex:1;
+  background:linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%);
+  color:#FFFFFF;
+  box-shadow:0 6px 18px rgba(232,104,43,.32);
+}
+
+.b-btn.pri::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:60%;
+  height:100%;
+  background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.35) 50%, rgba(255,255,255,0) 100%);
+  transform:skewX(-20deg);
+  animation:shine 3.2s infinite;
+}
+
+@keyframes shine{
+  0%{ left:-100%; }
+  35%,100%{ left:160%; }
+}
+
+.b-btn.pri.added{
+  background:linear-gradient(135deg, #43A047 0%, #2E7D32 100%);
+  box-shadow:0 6px 18px rgba(46,125,50,.36);
+}
+
+.sheet{
+  position:absolute;
+  inset:0;
+  z-index:20;
+  background:rgba(50,26,10,.38);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+  opacity:0;
+  pointer-events:none;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  transition:opacity .32s var(--ease);
+}
+
+.sheet.open{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.sheet-panel{
+  width:100%;
+  max-height:88%;
+  background:var(--cream);
+  border-radius:28px 28px 0 0;
+  box-shadow:0 -10px 40px rgba(60,30,10,.22);
+  display:flex;
+  flex-direction:column;
+  transform:translateY(100%);
+  transition:transform .45s var(--ease);
+  overflow:hidden;
+}
+
+.sheet.open .sheet-panel{
+  transform:translateY(0);
+}
+
+.sheet-handle{
+  width:42px;
+  height:4px;
+  border-radius:99px;
+  background:#E5CDB8;
+  margin:10px auto 4px;
+  flex-shrink:0;
+}
+
+.sheet-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 20px 14px;
+  border-bottom:1px solid var(--line);
+  flex-shrink:0;
+}
+
+.sheet-title{
+  font-size:16px;
+  font-weight:800;
+  color:var(--ink);
+}
+
+.sheet-close{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  border:none;
+  background:var(--cream-2);
+  color:var(--ink-2);
+  font-size:14px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:transform .15s, background .15s;
+}
+
+.sheet-close:hover{
+  background:#FFE7D2;
+}
+
+.sheet-close:active{
+  transform:scale(.95);
+}
+
+.sheet-body{
+  padding:16px 20px calc(24px + env(safe-area-inset-bottom));
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  font-size:13.5px;
+  line-height:1.65;
+  color:var(--ink-2);
+  user-select:text;
+  -webkit-user-select:text;
+}
+
+.sheet-body::-webkit-scrollbar{
+  width:4px;
+}
+.sheet-body::-webkit-scrollbar-track{
+  background:transparent;
+}
+.sheet-body::-webkit-scrollbar-thumb{
+  background:#FFD9B8;
+  border-radius:99px;
+}
+
+.section-label{
+  font-size:12px;
+  font-weight:800;
+  color:var(--orange-deep);
+  letter-spacing:.4px;
+  margin:16px 0 8px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.section-label:first-child{
+  margin-top:0;
+}
+.section-label::before{
+  content:"";
+  width:3px;
+  height:12px;
+  border-radius:2px;
+  background:var(--orange);
+}
+
+.origin-hero{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-m);
+  padding:14px 16px;
+  box-shadow:var(--shadow-sm);
+  margin-bottom:14px;
+}
+.origin-hero h4{
+  font-size:14.5px;
+  font-weight:800;
+  color:var(--ink);
+  margin-bottom:6px;
+}
+.origin-hero p{
+  font-size:13px;
+  color:var(--ink-2);
+}
+
+.ing-row{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-s);
+  padding:12px 14px;
+  margin-bottom:10px;
+  box-shadow:var(--shadow-sm);
+  font-size:13px;
+  color:var(--ink);
+}
+
+.tip-box{
+  margin-top:14px;
+  background:rgba(232,104,43,.08);
+  border:1px solid rgba(232,104,43,.2);
+  border-radius:var(--radius-s);
+  padding:11px 13px;
+  font-size:12.5px;
+  color:var(--ink-2);
+}
+
+.nutri-table{
+  width:100%;
+  border-collapse:collapse;
+  background:var(--card);
+  border-radius:var(--radius-m);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  border:1px solid var(--line);
+}
+.nutri-table tr{
+  border-bottom:1px solid var(--line);
+}
+.nutri-table tr:last-child{
+  border-bottom:none;
+}
+.nutri-table td{
+  padding:10px 14px;
+  font-size:13px;
+}
+.nutri-table td:first-child{
+  font-weight:700;
+  color:var(--ink);
+  width:36%;
+  background:rgba(255,244,230,.45);
+}
+.nutri-table td:last-child{
+  color:var(--ink-2);
+}
+
+.nutri-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:10px;
+}
+
+.nutri-item{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-s);
+  padding:12px;
+  box-shadow:var(--shadow-sm);
+}
+.nutri-item .val{
+  font-size:16px;
+  font-weight:800;
+  color:var(--orange-deep);
+  margin-bottom:2px;
+}
+.nutri-item .key{
+  font-size:12px;
+  color:var(--ink-2);
+}
+
+.craft-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-s);
+  padding:12px 14px;
+  margin-bottom:10px;
+  box-shadow:var(--shadow-sm);
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  color:var(--ink);
+}
+.craft-num{
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:var(--orange);
+  color:#FFF;
+  font-size:12px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  margin-top:2px;
+}
+
+.debate-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-m);
+  padding:13px 15px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow-sm);
+}
+.debate-card .d-body{
+  color:var(--ink);
+  font-size:13px;
+  margin-bottom:8px;
+}
+.debate-card .d-concl{
+  background:var(--cream-2);
+  border-left:3px solid var(--orange);
+  padding:7px 10px;
+  border-radius:0 8px 8px 0;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--orange-deep);
+}
+
+.scene-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-s);
+  padding:12px 14px;
+  margin-bottom:10px;
+  box-shadow:var(--shadow-sm);
+  color:var(--ink);
+  font-size:13px;
+}
+
+.timeline{
+  position:relative;
+  padding-left:18px;
+  border-left:2px solid #FFD9B8;
+  margin-left:6px;
+}
+.tl-item{
+  position:relative;
+  margin-bottom:14px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-s);
+  padding:10px 13px;
+  box-shadow:var(--shadow-sm);
+  color:var(--ink);
+  font-size:13px;
+}
+.tl-item::before{
+  content:"";
+  position:absolute;
+  left:-24px;
+  top:14px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--orange);
+  border:2px solid var(--cream);
+}
+
+.spec-group{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:10px;
+}
+.spec-opt{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:var(--radius-s);
+  padding:11px 12px;
+  text-align:center;
+  font-size:13px;
+  font-weight:700;
+  color:var(--ink-2);
+  cursor:pointer;
+  transition:all .2s;
+}
+.spec-opt.active{
+  border-color:var(--orange);
+  background:rgba(232,104,43,.08);
+  color:var(--orange-deep);
+}
+
+.chip-group{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.chip{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:99px;
+  padding:7px 14px;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--ink-2);
+  cursor:pointer;
+  transition:all .2s;
+}
+.chip.active{
+  border-color:var(--orange);
+  background:var(--orange);
+  color:#FFFFFF;
+}
+
+.spec-note{
+  margin-top:14px;
+  font-size:12.5px;
+  color:var(--ink-2);
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-s);
+  padding:11px 13px;
+}
+
+.spec-buy-btn{
+  width:100%;
+  margin-top:16px;
+}
+
+@media (max-height: 720px){
+  .bread-wrap{
+    width:210px;
+    height:210px;
+  }
+  .bread-half{
+    top:12px;
+    width:94px;
+    height:182px;
+  }
+  .bread-half.left{ left:11px; }
+  .bread-half.right{ right:11px; }
+  .explore-grid{
+    inset:-10px -46px;
+    gap:8px 46px;
+  }
+  .explore-card{
+    padding:7px 9px;
+  }
+  .explore-card .sub{
+    display:none;
+  }
+  .stage-hint{
+    margin-bottom:14px;
+  }
+  .reset-hint{
+    margin-top:14px;
+  }
+}
+
+@media (max-height: 640px){
+  .bread-wrap{
+    width:180px;
+    height:180px;
+  }
+  .bread-half{
+    top:10px;
+    width:80px;
+    height:156px;
+  }
+  .bread-half.left{ left:10px; }
+  .bread-half.right{ right:10px; }
+  .explore-grid{
+    inset:-8px -56px;
+    gap:6px 40px;
+  }
+  .explore-card{
+    padding:6px 8px;
+  }
+  .explore-card .ico{
+    font-size:16px;
+  }
+  .explore-card .lbl{
+    font-size:11.5px;
+  }
+}
+</style>
+</head>
+<body>
+<div id="h5">
+  <div class="deco d1">🌾</div>
+  <div class="deco d2">✨</div>
+  <div class="deco d3">🌾</div>
+  <div class="deco d4">✦</div>
+
+  <header class="brand-bar">
+    <div class="brand-logo">HORSH 豪士</div>
+    <div class="brand-slogan">真材实料 · 深挖版</div>
+  </header>
+
+  <main class="bread-stage" id="breadStage">
+    <div class="stage-hint">
+      <div class="h-main">👆 撕开面包</div>
+      <div class="h-sub">6 个入口，把配料表、检测报告、争议都翻出来</div>
+    </div>
+
+    <div class="bread-wrap" id="breadWrap" role="button" tabindex="0" aria-label="点击撕开或合上面包">
+      <div class="bread-shadow"></div>
+      <div class="inner-grains" id="innerGrains"></div>
+
+      <div class="bread-half left">
+        <div class="bread-crust"></div>
+      </div>
+      <div class="bread-half right">
+        <div class="bread-crust"></div>
+      </div>
+
+      <div class="tear-line"></div>
+
+      <div class="explore-grid" id="exploreGrid">
+        <div class="explore-card" data-sheet="sheet-origin">
+          <div class="ico">🌎</div>
+          <div class="txt">
+            <div class="lbl">原料溯源</div>
+            <div class="sub">三国进口</div>
+          </div>
+        </div>
+        <div class="explore-card" data-sheet="sheet-nutrition">
+          <div class="ico">🔬</div>
+          <div class="txt">
+            <div class="lbl">检测报告</div>
+            <div class="sub">配料表拆解</div>
+          </div>
+        </div>
+        <div class="explore-card" data-sheet="sheet-craft">
+          <div class="ico">⚙️</div>
+          <div class="txt">
+            <div class="lbl">工艺 &amp; 认证</div>
+            <div class="sub">奖项与销量</div>
+          </div>
+        </div>
+        <div class="explore-card" data-sheet="sheet-debate">
+          <div class="ico">⚖️</div>
+          <div class="txt">
+            <div class="lbl">争议与真相</div>
+            <div class="sub">不回避</div>
+          </div>
+        </div>
+        <div class="explore-card" data-sheet="sheet-scene">
+          <div class="ico">🍽️</div>
+          <div class="txt">
+            <div class="lbl">吃法 &amp; 场景</div>
+            <div class="sub">怎么搭不噎</div>
+          </div>
+        </div>
+        <div class="explore-card" data-sheet="sheet-story">
+          <div class="ico">📖</div>
+          <div class="txt">
+            <div class="lbl">品牌纵深</div>
+            <div class="sub">1995→现在</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reset-hint" id="resetHint">再次点击面包合上</div>
+  </main>
+
+  <footer class="bottom-bar">
+    <button class="b-btn sec" id="btnScene">🍽️ 吃法</button>
+    <button class="b-btn sec" id="btnNutri">📋 营养规格</button>
+    <button class="b-btn pri" id="btnBuy">🛒 品尝</button>
+  </footer>
+
+  <div class="sheet" id="sheet-origin">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title">🌎 原料溯源 · 三个国家的风土</div>
+        <button class="sheet-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="origin-hero">
+          <h4>配料表前几位，才是真材实料</h4>
+          <p>豪士藜麦吐司的配料排序：小麦粉、饮用水、谷朊粉、全麦粉、麦芽糖浆、海藻糖、植物油、山梨糖醇液、红藜麦≥2%、鲜酵母≥1%…… 藜麦不是概念添加，但含量也有限，下面"争议与真相"会展开说。</p>
+        </div>
+        <div class="ing-row">🇧🇴 玻利维亚进口红藜麦（≥2%）：高原红藜麦，提供藜麦颗粒的咀嚼感和少量植物蛋白。藜麦是少数含全蛋白的植物性食物之一。</div>
+        <div class="ing-row">🇨🇦 加拿大进口高筋小麦粉：为面包提供筋度和蓬松骨架，是"松软拉丝"的底子。</div>
+        <div class="ing-row">🇫🇷 法国乐斯福鲜酵母（≥1%）：活性高、风味足，发酵更稳定，面包回味更干净。</div>
+        <div class="tip-box">⚠️ 致敏提示：含有麸质的谷物及其制品。内有脱氧剂，不可食用、不可微波。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-nutrition">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title">🔬 检测报告 · 配料表拆解</div>
+        <button class="sheet-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="section-label">每 100g 营养成分（包装标示）</div>
+        <table class="nutri-table">
+          <tr><td>能量</td><td>约 1230 kJ / 100g（约 294 kcal）</td></tr>
+          <tr><td>蛋白质</td><td>13.8g / 100g（NRV 23%）</td></tr>
+          <tr><td>脂肪</td><td>5.9g / 100g（饱和脂肪 3.6g）</td></tr>
+          <tr><td>碳水化合物</td><td>45.7g / 100g</td></tr>
+          <tr><td>糖</td><td>7.9g / 100g</td></tr>
+          <tr><td>钠</td><td>375mg / 100g</td></tr>
+          <tr><td>蔗糖</td><td>未检出（GB 5009.8 第一法）</td></tr>
+        </table>
+
+        <div class="section-label">单片换算（约 35g / 片）</div>
+        <div class="nutri-grid">
+          <div class="nutri-item">
+            <div class="val">~102 大卡</div>
+            <div class="key">单片热量</div>
+          </div>
+          <div class="nutri-item">
+            <div class="val">~4.8 g</div>
+            <div class="key">单片蛋白质</div>
+          </div>
+          <div class="nutri-item">
+            <div class="val">≈1.5 杯</div>
+            <div class="key">牛奶蛋白质（按100g/杯计）</div>
+          </div>
+          <div class="nutri-item">
+            <div class="val">0 g</div>
+            <div class="key">蔗糖 / 反式脂肪酸</div>
+          </div>
+        </div>
+
+        <div class="tip-box">📌 "1片≈1.5杯牛奶"是按 100g/杯 的牛奶蛋白质 3.2g 计算的；市售盒装牛奶多为 250ml，所以这个说法更接近营销话术，实际蛋白质含量本身并不低，但不要按 250ml 杯去理解。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-craft">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title">⚙️ 工艺 &amp; 认证 · 奖项与销量</div>
+        <button class="sheet-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="section-label">工艺</div>
+        <div class="craft-card">
+          <div class="craft-num">1</div>
+          <div>36 米压面机模拟手工擀面：反复延展面团，组织更细腻，撕开有拉丝，松软但有韧劲。</div>
+        </div>
+        <div class="craft-card">
+          <div class="craft-num">2</div>
+          <div>全程控温，保护蛋白质：减少蛋白质被破坏，"高蛋白"才能落到实测值上。</div>
+        </div>
+        <div class="craft-card">
+          <div class="craft-num">3</div>
+          <div>法国乐斯福鲜酵母慢发酵：发酵风味更自然，不靠香精撑场面。烘烤后鲜酵母已灭活。</div>
+        </div>
+        <div class="craft-card">
+          <div class="craft-num">4</div>
+          <div>无边设计：整片软芯，撕着吃就是它设计的吃法。</div>
+        </div>
+
+        <div class="section-label">认证 &amp; 奖项</div>
+        <div class="ing-row">🏅 iSEE 全球美味奖 2 星：2024 年获得，同时有"ITI 国际美味奖章"。</div>
+        <div class="ing-row">📊 尚普咨询"全国销量第一"：2025 年 8 月认定豪士藜麦吐司面包为全国销量第一（数据来源：尚普咨询集团）。</div>
+        <div class="ing-row">🔬 中国食品工业协会科学技术奖一等奖：2023 年豪士自主研发成果获得。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-debate">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title">⚖️ 争议与真相 · 不回避</div>
+        <button class="sheet-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="debate-card">
+          <div class="d-body">① "藜麦只有 2%"：配料表标示红藜麦 ≥2%，确实不是高含量。它的角色是提供颗粒感和少量营养，不能指望靠一片面包补足藜麦的全部好处。如果你冲着"藜麦"买，需要知道这一点。</div>
+          <div class="d-concl">结论：真实添加，但含量有限，是风味与概念的双重角色。</div>
+        </div>
+        <div class="debate-card">
+          <div class="d-body">② "1片≈1.5杯牛奶"的文字空间：按 100g/杯 的牛奶蛋白质计算确实成立，但日常一杯牛奶通常是 250ml。单片约 4.8g 蛋白质本身不算低，只是宣传口径需要自己换算清楚。</div>
+          <div class="d-concl">结论：蛋白质数据本身可信，营销话术有放大。</div>
+        </div>
+        <div class="debate-card">
+          <div class="d-body">③ 起酥油与"0反式脂肪酸"：早期版本配料中含起酥油。按规定，反式脂肪酸含量 ≤0.3g/100g 即可标"0"，所以"0反式脂肪酸"不等于绝对没有，但含量极低。如果你介意起酥油，可以留意最新版配料表是否已调整。</div>
+          <div class="d-concl">结论：合规标注，但"0"不等于"完全不存在"。</div>
+        </div>
+        <div class="debate-card">
+          <div class="d-body">④ 2025 年"霉菌门"：2024 年 12 月抽检中，一批"豪士小小面包"霉菌检测值 1000 CFU/g，超标近 6 倍，董事长在直播间鞠躬致歉。这并非藜麦吐司单一产品的问题，但反映了品牌在品控上的历史波动。购买时注意包装完好、保质期内食用。</div>
+          <div class="d-concl">结论：食品安全是真实风险点，不是"黑稿"，消费者需要知情。</div>
+        </div>
+        <div class="debate-card">
+          <div class="d-body">⑤ 口感的两极：喜欢的说"松软绝了，跟云团似的，韧劲十足"；不喜欢的说"干，差点噎死""藜麦味不明显，跟普通吐司区别不大""偶尔有发酵过头的酸味"。</div>
+          <div class="d-concl">结论：它是一片合格的便捷吐司，但不是"惊艳型"产品；干是真干，配液体很重要。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-scene">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title">🍽️ 吃法 &amp; 场景 · 怎么搭不噎</div>
+        <button class="sheet-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="scene-card">🥛 最稳搭配：牛奶 / 无糖豆浆：面包体偏干，干啃容易噎。配一杯液体是最低成本的解法，也能顺便补一点蛋白质。</div>
+        <div class="scene-card">🥚 减脂早餐：夹鸡蛋 / 番茄：两片吐司 + 一个水煮蛋 + 几片番茄，蛋白质和饱腹感都够，不用开火太久。</div>
+        <div class="scene-card">🥪 三明治基底：无边设计很适合做三明治，不用切边，夹牛油果、鸡胸、生菜都行。</div>
+        <div class="scene-card">🔥 回温技巧：冷藏后会变硬，微波炉叮 10–15 秒即可回软。包装明确写了"不可微波"，是指带包装不可微波，拆袋后短时加热是可以的，但不要久叮。</div>
+        <div class="scene-card">🎒 场景：早八 / 办公室抽屉 / 自习室：独立包装，拆开即食。放办公室抽屉三天不会硬成砖，适合赶时间的人。</div>
+        <div class="scene-card">🤰 适用人群参考：减脂控糖人群、上班族、学生、孕期饿得快的准妈妈都可以作为便捷主食选项之一，但前提是整体饮食搭配合理，不能只靠一片面包。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-story">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title">📖 品牌纵深 · 1995 → 现在</div>
+        <button class="sheet-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="timeline">
+          <div class="tl-item">1995：16 岁的叶跃辉从家庭烘焙坊起步。</div>
+          <div class="tl-item">2007：创办食品厂，成为国内首批认证"食品质量安全生产许可证"的企业之一。</div>
+          <div class="tl-item">2011：启用"豪士"品牌。</div>
+          <div class="tl-item">2017：豪士（福建）食品有限公司成立，漳州基地落地。</div>
+          <div class="tl-item">2023：藜麦吐司上市；同年自主研发成果获中国食品工业协会科学技术奖一等奖。</div>
+          <div class="tl-item">2024：获 iSEE 全球美味奖 2 星、ITI 国际美味奖章。</div>
+          <div class="tl-item">2025：尚普咨询认定"藜麦吐司面包全国销量第一"；同年经历"霉菌门"舆情，董事长直播致歉。</div>
+        </div>
+        <div class="tip-box">品牌有规模、有奖项、有销量，也有过食安波动。它不是"完美品牌"，但也不是"无名白牌"。买不买，取决于你更看重哪一面。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-nutri">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title">📋 营养 &amp; 规格</div>
+        <button class="sheet-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="nutri-grid">
+          <div class="nutri-item">
+            <div class="val">13.8 g</div>
+            <div class="key">蛋白质 / 100g</div>
+          </div>
+          <div class="nutri-item">
+            <div class="val">~102 大卡</div>
+            <div class="key">单片热量（35g）</div>
+          </div>
+          <div class="nutri-item">
+            <div class="val">0 g</div>
+            <div class="key">蔗糖</div>
+          </div>
+          <div class="nutri-item">
+            <div class="val">0 g</div>
+            <div class="key">反式脂肪酸</div>
+          </div>
+        </div>
+
+        <div class="section-label">选规格</div>
+        <div class="spec-group" id="specGroup">
+          <div class="spec-opt active" data-spec="355g 尝鲜">355g 尝鲜 / 约10片</div>
+          <div class="spec-opt" data-spec="420g 箱装">420g 箱装 / 约12片</div>
+        </div>
+
+        <div class="section-label">混拼口味</div>
+        <div class="chip-group" id="flavorGroup">
+          <div class="chip active" data-flavor="原味藜麦">原味藜麦</div>
+          <div class="chip" data-flavor="全麦藜麦">全麦藜麦</div>
+          <div class="chip" data-flavor="混拼装">混拼装</div>
+        </div>
+
+        <div class="spec-note">保质期常见 60 / 90 天，以包装喷码为准。开袋即食，阴凉干燥处贮存，不可微波（带包装）。参考价：355g 约 19.9 元，420g 约 26–38 元区间。</div>
+
+        <button class="b-btn pri spec-buy-btn" id="btnSpecBuy">🛒 按此规格品尝</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
+
+  const grainsContainer = document.getElementById('innerGrains');
+  for(let i = 0; i < 28; i++){
+    const g = document.createElement('span');
+    g.className = 'grain';
+    const w = 6 + Math.random() * 7;
+    const ratio = 0.7 + Math.random() * 0.5;
+    const h = w * ratio;
+    const left = 10 + Math.random() * 76;
+    const top = 6 + Math.random() * 88;
+    const delay = (Math.random() * 0.3).toFixed(2);
+    const rot = Math.floor(Math.random() * 360);
+
+    g.style.width = w.toFixed(1) + 'px';
+    g.style.height = h.toFixed(1) + 'px';
+    g.style.left = left.toFixed(1) + '%';
+    g.style.top = top.toFixed(1) + '%';
+    g.style.animationDelay = delay + 's';
+    g.style.borderRadius = Math.random() > 0.35 ? '45%' : '50%';
+    g.style.transform = `rotate(${rot}deg)`;
+    grainsContainer.appendChild(g);
+  }
+
+  const breadStage = document.getElementById('breadStage');
+  const breadWrap = document.getElementById('breadWrap');
+  const resetHint = document.getElementById('resetHint');
+  let hintTimer = null;
+
+  function closeAllSheets(){
+    document.querySelectorAll('.sheet.open').forEach(s => s.classList.remove('open'));
+  }
+
+  function openSheet(id){
+    closeAllSheets();
+    const target = document.getElementById(id);
+    if(target) target.classList.add('open');
+  }
+
+  function setBreadState(torn){
+    breadWrap.classList.toggle('torn', torn);
+    breadStage.classList.toggle('is-torn', torn);
+    clearTimeout(hintTimer);
+
+    if(torn){
+      hintTimer = setTimeout(() => {
+        if(breadWrap.classList.contains('torn')){
+          resetHint.classList.add('show');
+        }
+      }, 650);
+    } else {
+      resetHint.classList.remove('show');
+      closeAllSheets();
+    }
+  }
+
+  function toggleBread(){
+    setBreadState(!breadWrap.classList.contains('torn'));
+  }
+
+  // 兼容手机触摸与电脑鼠标点击，避免滑动误触
+  let pointerDownPos = null;
+  breadWrap.addEventListener('pointerdown', (e) => {
+    pointerDownPos = { x: e.clientX, y: e.clientY };
+  });
+
+  breadWrap.addEventListener('pointerup', (e) => {
+    if(e.target.closest('.explore-card')) return;
+    if(!pointerDownPos) return;
+    const dx = Math.abs(e.clientX - pointerDownPos.x);
+    const dy = Math.abs(e.clientY - pointerDownPos.y);
+    pointerDownPos = null;
+    if(dx < 10 && dy < 10){
+      toggleBread();
+    }
+  });
+
+  resetHint.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if(breadWrap.classList.contains('torn')){
+      setBreadState(false);
+    }
+  });
+
+  breadWrap.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      toggleBread();
+    }
+  });
+
+  document.querySelectorAll('.explore-card').forEach(card => {
+    card.addEventListener('pointerup', (e) => {
+      e.stopPropagation();
+    });
+    card.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const sheetId = card.getAttribute('data-sheet');
+      if(sheetId) openSheet(sheetId);
+    });
+  });
+
+  document.querySelectorAll('.sheet').forEach(sheet => {
+    sheet.addEventListener('click', (e) => {
+      if(e.target === sheet){
+        closeAllSheets();
+      }
+    });
+    const closeBtn = sheet.querySelector('.sheet-close');
+    if(closeBtn){
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeAllSheets();
+      });
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape'){
+      closeAllSheets();
+    }
+  });
+
+  document.getElementById('btnScene').addEventListener('click', () => openSheet('sheet-scene'));
+  document.getElementById('btnNutri').addEventListener('click', () => openSheet('sheet-nutri'));
+
+  const btnBuy = document.getElementById('btnBuy');
+  let buyTimer = null;
+  btnBuy.addEventListener('click', () => {
+    clearTimeout(buyTimer);
+    btnBuy.textContent = '✅ 已加入';
+    btnBuy.classList.add('added');
+    buyTimer = setTimeout(() => {
+      btnBuy.textContent = '🛒 品尝';
+      btnBuy.classList.remove('added');
+    }, 1700);
+  });
+
+  document.querySelectorAll('#specGroup .spec-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('#specGroup .spec-opt').forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('#flavorGroup .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#flavorGroup .chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  });
+
+  const btnSpecBuy = document.getElementById('btnSpecBuy');
+  let specBuyTimer = null;
+  btnSpecBuy.addEventListener('click', () => {
+    clearTimeout(specBuyTimer);
+    const activeSpec = document.querySelector('#specGroup .spec-opt.active');
+    const activeFlavor = document.querySelector('#flavorGroup .chip.active');
+    const specText = activeSpec ? activeSpec.getAttribute('data-spec') : '355g 尝鲜';
+    const flavorText = activeFlavor ? activeFlavor.getAttribute('data-flavor') : '原味藜麦';
+
+    btnSpecBuy.textContent = `✅ ${specText} · ${flavorText}`;
+    btnSpecBuy.classList.add('added');
+    specBuyTimer = setTimeout(() => {
+      btnSpecBuy.textContent = '🛒 按此规格品尝';
+      btnSpecBuy.classList.remove('added');
+    }, 1700);
+  });
+})();
+</script>
+</body>
+</html>
+
+```
